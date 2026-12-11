@@ -65,15 +65,10 @@ export namespace Schemas {
   } & Record<string, unknown>;
   export type UserResponse = { user: User } & Record<string, unknown>;
 
-  // </Schemas>
 }
 
 export namespace Endpoints {
-  // <Endpoints>
-
-  /**
-   * Get most recent articles globally. Use query parameters to filter results. Auth is optional
-   */
+  
   export type get_GetArticles = {
     method: "GET";
     path: "/articles";
@@ -90,9 +85,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.MultipleArticlesResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Create an article. Auth is required
-   */
   export type post_CreateArticle = {
     method: "POST";
     path: "/articles";
@@ -103,9 +95,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.SingleArticleResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Get most recent articles from users you follow. Use query parameters to limit. Auth is required
-   */
   export type get_GetArticlesFeed = {
     method: "GET";
     path: "/articles/feed";
@@ -116,9 +105,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.MultipleArticlesResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Get an article. Auth not required
-   */
   export type get_GetArticle = {
     method: "GET";
     path: "/articles/{slug}";
@@ -129,9 +115,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.SingleArticleResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Update an article. Auth is required
-   */
   export type put_UpdateArticle = {
     method: "PUT";
     path: "/articles/{slug}";
@@ -144,9 +127,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.SingleArticleResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Delete an article. Auth is required
-   */
   export type delete_DeleteArticle = {
     method: "DELETE";
     path: "/articles/{slug}";
@@ -185,9 +165,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.SingleCommentResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Delete a comment for an article. Auth is required
-   */
   export type delete_DeleteArticleComment = {
     method: "DELETE";
     path: "/articles/{slug}/comments/{commentId}";
@@ -198,9 +175,6 @@ export namespace Endpoints {
     };
     responses: { 200: unknown; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Favorite an article. Auth is required
-   */
   export type post_CreateArticleFavorite = {
     method: "POST";
     path: "/articles/{slug}/favorite";
@@ -211,9 +185,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.SingleArticleResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Unfavorite an article. Auth is required
-   */
   export type delete_DeleteArticleFavorite = {
     method: "DELETE";
     path: "/articles/{slug}/favorite";
@@ -224,9 +195,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.SingleArticleResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Get a profile of a user of the system. Auth is optional
-   */
   export type get_GetProfileByUsername = {
     method: "GET";
     path: "/profiles/{username}";
@@ -234,17 +202,11 @@ export namespace Endpoints {
     responseFormat: "json";
     parameters: {
       path: {
-        /**
-         * Username of the profile to get
-         */
         username: string;
       };
     };
     responses: { 200: Schemas.ProfileResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Follow a user by username
-   */
   export type post_FollowUserByUsername = {
     method: "POST";
     path: "/profiles/{username}/follow";
@@ -252,17 +214,11 @@ export namespace Endpoints {
     responseFormat: "json";
     parameters: {
       path: {
-        /**
-         * Username of the profile you want to follow
-         */
         username: string;
       };
     };
     responses: { 200: Schemas.ProfileResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Unfollow a user by username
-   */
   export type delete_UnfollowUserByUsername = {
     method: "DELETE";
     path: "/profiles/{username}/follow";
@@ -270,17 +226,11 @@ export namespace Endpoints {
     responseFormat: "json";
     parameters: {
       path: {
-        /**
-         * Username of the profile you want to unfollow
-         */
         username: string;
       };
     };
     responses: { 200: Schemas.ProfileResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Get tags. Auth not required
-   */
   export type get_GetTags = {
     method: "GET";
     path: "/tags";
@@ -289,9 +239,6 @@ export namespace Endpoints {
     parameters: never;
     responses: { 200: Schemas.TagsResponse };
   };
-  /**
-   * Register a new user
-   */
   export type post_CreateUser = {
     method: "POST";
     path: "/users";
@@ -302,9 +249,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.UserResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Login for existing user
-   */
   export type post_Login = {
     method: "POST";
     path: "/users/login";
@@ -315,9 +259,6 @@ export namespace Endpoints {
     };
     responses: { 200: Schemas.UserResponse; 422: Schemas.HTTPValidationError };
   };
-  /**
-   * Gets the currently logged-in user
-   */
   export type get_GetCurrentUser = {
     method: "GET";
     path: "/user";
@@ -326,9 +267,6 @@ export namespace Endpoints {
     parameters: never;
     responses: { 200: Schemas.UserResponse };
   };
-  /**
-   * Updated user information for current user
-   */
   export type put_UpdateCurrentUser = {
     method: "PUT";
     path: "/user";
@@ -340,10 +278,7 @@ export namespace Endpoints {
     responses: { 200: Schemas.UserResponse; 422: Schemas.HTTPValidationError };
   };
 
-  // </Endpoints>
-}
 
-// <EndpointByMethod>
 export type EndpointByMethod = {
   get: {
     "/articles": Endpoints.get_GetArticles;
@@ -373,12 +308,7 @@ export type EndpointByMethod = {
     "/profiles/{username}/follow": Endpoints.delete_UnfollowUserByUsername;
   };
 };
-
-// </EndpointByMethod>
-
-// <EndpointByMethod.Shorthands>
 export type GetEndpoints = EndpointByMethod["get"];
 export type PostEndpoints = EndpointByMethod["post"];
 export type PutEndpoints = EndpointByMethod["put"];
 export type DeleteEndpoints = EndpointByMethod["delete"];
-// </EndpointByMethod.Shorthands>
