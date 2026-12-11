@@ -1,0 +1,37 @@
+{
+  "name": "@repo/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "oxfmt",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-vitest": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.90.0",
+    "playwright": "latest",
+    "storybook": "^11.0.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "latest",
+    "react-docgen": "^8.0.2",
+    "react-docgen-typescript": "^2.4.0"
+  }
+}

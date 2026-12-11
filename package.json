@@ -1,0 +1,24 @@
+{
+  "name": "ithub-frontend-realworld",
+  "private": "true",
+  "version": "0.1.0",
+  "homepage": "https://github.com/ITHUB-SPB/ithub-frontend-realworld#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ITHUB-SPB/ithub-frontend-realworld.git"
+  },
+  "scripts": {
+    "format": "npm run format --workspace @repo/frontend --workspace @repo/ui",
+    "dev:frontend": "npm run dev --workspace @repo/frontend",
+    "dev:storybook": "npm run storybook --workspace @repo/ui",
+    "dev:backend": "npm run dev --workspace @repo/backend",
+    "test:e2e": "npm run test:e2e --workspace @repo/frontend",
+    "contract:generate": "npm run generate --workspace @repo/contract"
+  },
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend",
+    "packages/contract",
+    "packages/ui"
+  ]
+}

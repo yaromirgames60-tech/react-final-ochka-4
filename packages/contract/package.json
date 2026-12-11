@@ -1,0 +1,16 @@
+{
+    "name": "@repo/contract",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "exports": {
+        ".": "./types/openapi.ts"
+    },
+    "scripts": {
+        "generate": "typed-openapi ./openapi.json --config ./generator.config.ts"
+    },
+    "devDependencies": {
+        "typed-openapi": "^4.1.0",
+        "zod": "^4.6.7"
+    }
+}

@@ -1,0 +1,38 @@
+name: realworld
+
+services:
+  database:
+    image: postgres:18
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d realworld"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: realworld
+      POSTGRES_PORT: 5432
+      LC_LANG: ru_RU.UTF-8
+      TZ: "Europe/Moscow"
+      PGTZ: "Europe/Moscow"
+    ports:
+      - "5433:5432"
+
+  backend:
+    build:
+      context: ./apps/backend
+    environment:
+      DB_HOST: database
+      DB_RO_HOST: database
+      DB_PORT: 5432
+      DB_DATABASE: realworld
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET_KEY: 52fb2f6a2ba5f955a49fd19b9d9fc4a29358069ecac30c49c741b219f3eea904
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
